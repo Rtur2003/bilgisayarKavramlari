@@ -4,7 +4,7 @@ public class StudentMain {
         System.out.println("=== STUDENT SYSTEM TEST ===\n");
 
         // Yeni öğrenci oluştur
-        Student s1 = new Student("Ayşegül Delialioğlu", "Istanbul");
+        NewStudent s1 = new NewStudent("Ayşegül Delialioğlu", "Istanbul");
 
         System.out.println("Student Created:");
         System.out.println(s1);
@@ -22,7 +22,7 @@ public class StudentMain {
 
 
         // Yeni bir öğrenci daha oluşturalım
-        Student s2 = new Student("Dua Lipa", "Los Angelas");
+        NewStudent s2 = new NewStudent("Dua Lipa", "Los Angelas");
 
         System.out.println("\n\nStudent Created:");
         System.out.println(s2);

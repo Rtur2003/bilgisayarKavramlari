@@ -1,12 +1,17 @@
+import validation.Validators;
+
 public class Flower {
     private String color;
     private String name;
     private double unitPrice;
 
-    public Flower ( String color, String name , double unitPrice){
-        this.color = color;
-        this.name = name;
-        this.unitPrice = unitPrice;
+    public Flower(String color, String name, double unitPrice){
+        this.color = Validators.requireNonEmpty(color, "color");
+        this.name = Validators.requireNonEmpty(name, "name");
+        this.unitPrice = Validators.requirePositive(
+            Validators.requireFinite(unitPrice, "unitPrice"),
+            "unitPrice"
+        );
 
 
     }
@@ -26,13 +31,22 @@ public class Flower {
 
     }
     public void setColor(String color){
-        this.color = color;
+        this.color = Validators.requireNonEmpty(color, "color");
     }
     public void setName(String name){
-        this.name = name;
+        this.name = Validators.requireNonEmpty(name, "name");
     }
     public void setUnitPrice(double unitPrice){
-        this.unitPrice = unitPrice;
+        this.unitPrice = Validators.requirePositive(
+            Validators.requireFinite(unitPrice, "unitPrice"),
+            "unitPrice"
+        );
+    }
+    
+    @Override
+    public String toString() {
+        return String.format("Flower [Name: %s, Color: %s, Price: $%.2f]",
+            name, color, unitPrice);
     }
 
 

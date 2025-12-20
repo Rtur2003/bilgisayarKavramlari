@@ -1,25 +1,29 @@
+import utilities.IDGenerator;
+import validation.Validators;
+
 public class Product {
 
     private String name;
     private int quality;
     private double price;
-    private int productId;
-    private static int idCounter;
+    private final int productId;
 
     public Product(){
-        this.name = " ";
+        this.name = "";
         this.quality = 0;
         this.price = 0.0;
-        this.productId = 0;
-        idCounter++;
+        this.productId = IDGenerator.nextProductId();
 
     }
-    public Product(String name , int quality , double price){
-        this.name = name;
-        this.quality = quality;
-        this.price = price;
-        this.productId = productId;
-        idCounter++;
+    public Product(String name, int quality, double price){
+        // Defensive validation - fail fast on invalid input
+        this.name = Validators.requireNonNull(name, "name");
+        this.quality = Validators.requireNonNegative(quality, "quality");
+        this.price = Validators.requireNonNegative(
+            Validators.requireFinite(price, "price"), 
+            "price"
+        );
+        this.productId = IDGenerator.nextProductId();
 
     }
     public String getName() {
@@ -39,37 +43,32 @@ public class Product {
         return productId;
     }
     public static int getCounterId(){
-        return idCounter;
+        return IDGenerator.getProductCount();
 
     }
     public double getItemValue() {
-
-        return productId;
+        // Fixed: was returning productId, should return quality * price
+        return quality * price;
     }
     public void setName(String name){
-        this.name = name;
+        this.name = Validators.requireNonNull(name, "name");
     }
     public void setQuality(int quality){
-        if (quality < 0){
-            this.quality = 0;
-        }else{
-            this.quality = quality;
-
-        }
-
+        this.quality = Validators.requireNonNegative(quality, "quality");
 
     }
     public void setPrice(double price){
-        if (price < 0){
-            this.price = 0.0;
-        }else{
-            this.price = price;
-
-        }
+        this.price = Validators.requireNonNegative(
+            Validators.requireFinite(price, "price"),
+            "price"
+        );
 
     }
     public String toString() {
-        return "Product [ ID : " + productId + ", Name: " + name + "Quality : " + quality + "Price : " + price ;
+        return String.format(
+            "Product [ID: %d, Name: %s, Quality: %d, Price: $%.2f, Value: $%.2f]",
+            productId, name, quality, price, getItemValue()
+        );
     }
 
 

@@ -31,7 +31,7 @@ public class Student {
 
     public static void main(String[] args){
 
-        Student student1 = new Student("Ayşegül Delialioğlu", "Istanbul"); // parametresiz olduğu için default döndürecek
+        Student student1 = new Student(); // parametresiz constructor
 
         Student student2 = new Student("Aysegul",20,true,'F');
         Student student3 = new Student("Abdullah", 22,false, 'M');
@@ -41,7 +41,7 @@ public class Student {
         student3.info();
 
 
-        Student s1 = new Student("Ayşegül Delialioğlu", "Istanbul");
+        Student s1 = new Student();
         System.out.println("Before assigning new values :");
         System.out.println("Name :" + s1.name);
         System.out.println("Age :" + s1.age);
