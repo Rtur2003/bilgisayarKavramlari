@@ -5,7 +5,7 @@ public class Student {
     boolean isJunior;
     char gender;
 
-    public Student(String ayşegülDelialioğlu, String istanbul) { //parametresiz constructor
+    public Student() { //parametresiz constructor
         name = "-";
         age = 0;
         isJunior = false;
