@@ -1,0 +1,29 @@
+# Code Owners for bilgisayarKavramlari
+# 
+# These owners will be automatically requested for review when someone 
+# opens a pull request that modifies code in their areas.
+#
+# More information: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+
+# Default owner for everything in the repo
+* @Rtur2003
+
+# Validation framework
+/src/validation/ @Rtur2003
+
+# Utilities
+/src/utilities/ @Rtur2003
+
+# Build and quality tools
+/build.py @Rtur2003
+/quality.py @Rtur2003
+
+# Documentation
+/*.md @Rtur2003
+/.github/ @Rtur2003
+
+# Core domain classes
+/src/Product.java @Rtur2003
+/src/Person.java @Rtur2003
+/src/BankAccount.java @Rtur2003
+/src/Queue.java @Rtur2003
