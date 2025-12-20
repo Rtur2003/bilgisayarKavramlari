@@ -1,10 +1,12 @@
 
+import validation.Validators;
+
 public class Cat {
 
         // --- Attributes ---
-        public int x;
-        public double direction;
-        public String name;
+        private int x;
+        private double direction;
+        private String name;
 
         // --- Constructors ---
         public Cat() {
@@ -15,8 +17,26 @@ public class Cat {
 
         public Cat(int x, double direction, String name) {
             this.x = x;
-            this.direction = direction;
-            this.name = name;
+            this.direction = Validators.requireFinite(direction, "direction");
+            this.name = Validators.requireNonEmpty(name, "name");
+        }
+        
+        // --- Getters ---
+        public int getX() {
+            return x;
+        }
+        
+        public double getDirection() {
+            return direction;
+        }
+        
+        public String getName() {
+            return name;
+        }
+        
+        // --- Setters ---
+        public void setName(String name) {
+            this.name = Validators.requireNonEmpty(name, "name");
         }
 
         // --- Methods ---
@@ -32,13 +52,19 @@ public class Cat {
 
         public void turn(double angle) {
             // yönü değiştir
-            direction += angle;
+            this.direction += Validators.requireFinite(angle, "angle");
         }
 
         public void status() {
             System.out.println("Cat name: " + name);
             System.out.println("x: " + x);
             System.out.println("direction: " + direction);
+        }
+        
+        @Override
+        public String toString() {
+            return String.format("Cat [Name: %s, Position: %d, Direction: %.2f]",
+                name, x, direction);
         }
     }
 

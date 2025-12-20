@@ -1,37 +1,52 @@
 
-import java.util.Random;
+import utilities.IDGenerator;
+import validation.Validators;
 
 public class GameCharacter {
-    private int characterId ;
+    private final int characterId;
     private String name;
     private int level;
     private int health;
-    private static int totalCharacters = 0;
 
-    public GameCharacter(String name , int level , int health){
-        Random rand = new Random();
-        this.characterId = 1000+ rand.nextInt(8001); //[ 1000-9000]
-        this.name = name;
-        this.level = level;
-        this.health = health;
-        totalCharacters++;
+    public GameCharacter(String name, int level, int health){
+        this.characterId = IDGenerator.nextCharacterId();
+        this.name = Validators.requireNonEmpty(name, "name");
+        this.level = Validators.requirePositive(level, "level");
+        this.health = Validators.requireNonNegative(health, "health");
 
     }
     public int getCharacterId(){return characterId;}
     public String getName(){return name;}
     public int getLevel() {return level;}
     public int getHealth(){return health;}
-    public static int getTotalCharacters(){return totalCharacters;}
+    public static int getTotalCharacters(){return IDGenerator.getCharacterCount();}
+    
     public void takeDamage(int damage){
-        health -= damage;
-        if(health<0) {
-            health = 0;
+        Validators.requireNonNegative(damage, "damage");
+        health = Math.max(0, health - damage);
+    }
+    
+    public void heal(int amount){
+        Validators.requireNonNegative(amount, "heal amount");
+        // Prevent integer overflow
+        if (health > Integer.MAX_VALUE - amount) {
+            health = Integer.MAX_VALUE;
+        } else {
+            health += amount;
         }
     }
-    public void heal(int amount ){health += amount;}
+    
     public String getInfo(){
-        return "Character ID : " + characterId + " Name : " + name + " Level : " + level + " Health : " + health + "Total Characters : " + totalCharacters;
+        return String.format(
+            "Character [ID: %d, Name: %s, Level: %d, Health: %d]",
+            characterId, name, level, health
+        );
 
+    }
+    
+    @Override
+    public String toString() {
+        return getInfo();
     }
 }
 

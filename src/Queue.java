@@ -1,54 +1,81 @@
+/**
+ * Queue implementation with defensive bounds checking and
+ * proper encapsulation.
+ */
 public class Queue {
-    Node front;
-    Node rear;
-    int size;
+    private Node front;
+    private Node rear;
+    private int size;
 
     public Queue () {
         front = rear = null;
         size = 0;
 
     }
-    public void enqueue(int data ) {
-        Node newNode = new Node (data);
-        if (rear == null ) {
+    
+    public void enqueue(int data) {
+        Node newNode = new Node(data);
+        if (rear == null) {
             front = rear = newNode;
 
         }
         else {
-            rear.next = newNode ;
+            rear.next = newNode;
             rear = newNode;
 
         }
-        size ++;
+        size++;
 
 
     }
+    
     public int dequeue() {
-        if ( front == null) {
-            System.out.println("kuyruk boş.");
-            return -1;
-
+        if (front == null) {
+            throw new IllegalStateException("Cannot dequeue from empty queue");
         }
         int value = front.data;
         front = front.next;
-        if (front == null )
+        if (front == null)
             rear = null;
         size--;
         return value;
 
     }
+    
+    public int peek() {
+        if (front == null) {
+            throw new IllegalStateException("Cannot peek empty queue");
+        }
+        return front.data;
+    }
+    
     public boolean isEmpty() {
         return front == null;
 
     }
-    public void printQueue () {
+    
+    public int size() {
+        return size;
+    }
+    
+    public void printQueue() {
+        if (isEmpty()) {
+            System.out.println("Queue is empty");
+            return;
+        }
+        System.out.print("Queue: ");
         Node temp = front;
-        while ( temp != null) {
-            System.out.println(temp.data + " ");
+        while (temp != null) {
+            System.out.print(temp.data + " ");
             temp = temp.next;
 
         }
         System.out.println();
+    }
+    
+    // Package-private access for QueueUtils
+    Node getFront() {
+        return front;
     }
 
     public static void main(String[] args){
